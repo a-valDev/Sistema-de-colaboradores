@@ -1,0 +1,7 @@
+[
+  {"firstName":"Camila","lastName":"Demo","secondLastName":"Uno","document":"DEMO-001","age":28,"type":"full-time","grossSalary":"950000"},
+  {"firstName":"Mateo","lastName":"Demo","secondLastName":"Dos","document":"DEMO-002","age":31,"type":"full-time","grossSalary":"1200000"},
+  {"firstName":"Lucía","lastName":"Demo","secondLastName":"Tres","document":"DEMO-003","age":24,"type":"part-time","grossSalary":"420000"},
+  {"firstName":"Daniel","lastName":"Demo","secondLastName":"Cuatro","document":"DEMO-004","age":35,"type":"full-time","grossSalary":"1700000"},
+  {"firstName":"Sofía","lastName":"Demo","secondLastName":"Cinco","document":"DEMO-005","age":22,"type":"part-time","grossSalary":"380000"}
+]

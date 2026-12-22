@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sistema académico de gestión de empleados y nómina simulada.">
+  <title>Employee Management | Gestión de personal</title>
+  <link rel="stylesheet" href="/assets/main.css">
+  <script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#content">Saltar al contenido</a>
+  <div class="layout">
+    <aside class="sidebar">
+      <a class="brand" href="/"><span class="brand-mark">EM</span><span>Employee<br><strong>Management</strong></span></a>
+      <nav aria-label="Menú principal">
+        <button class="nav-link active" type="button" data-view="employees" aria-current="page">Empleados</button>
+        <button class="nav-link" type="button" data-view="payroll">Nómina</button>
+        <button class="nav-link" type="button" data-view="help">Ayuda</button>
+      </nav>
+      <div class="sidebar-footer"><span class="status-dot"></span> Entorno local de demostración</div>
+    </aside>
+    <main id="content">
+      <header class="topbar"><span>Gestión de personal</span><span id="connection" role="status">Conectando…</span></header>
+      <div class="content">
+        <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+        <section id="employees-view" class="view">
+          <div class="heading"><div><h1>Empleados</h1><p>Administre el personal y consulte sus datos salariales.</p></div><button id="new-employee" class="button primary" type="button">+ Nuevo empleado</button></div>
+          <div class="metric-grid">
+            <article class="metric"><span>Total de empleados</span><strong id="total-count">0</strong></article>
+            <article class="metric"><span>Tiempo completo</span><strong id="full-count">0</strong></article>
+            <article class="metric"><span>Tiempo parcial</span><strong id="part-count">0</strong></article>
+            <article class="metric"><span>Nómina neta mensual</span><strong id="net-count">₡0</strong></article>
+          </div>
+          <section class="panel">
+            <div class="panel-heading"><div><h2>Directorio de empleados</h2><p id="result-count" role="status">0 registros</p></div><button id="seed" class="button secondary" type="button">Cargar datos de ejemplo</button></div>
+            <form id="filters" class="filters">
+              <label class="search">Buscar empleado<input type="search" id="query" placeholder="Nombre, ID, identificación o edad"></label>
+              <label>Jornada<select id="type-filter"><option value="">Todas</option><option value="full-time">Tiempo completo</option><option value="part-time">Tiempo parcial</option></select></label>
+              <label>Salario bruto<select id="salary-filter"><option value="">Todos los rangos</option><option value="under-800000">Hasta ₡800 000</option><option value="800000-1000000">₡800 000 – ₡1 000 000</option><option value="1000000-1500000">₡1 000 000 – ₡1 500 000</option><option value="over-1500000">Más de ₡1 500 000</option></select></label>
+              <button type="button" id="clear-filters" class="button ghost">Limpiar</button>
+            </form>
+            <div class="table-scroll"><table><thead><tr><th>ID / Empleado</th><th>Identificación</th><th>Jornada</th><th>Bruto mensual</th><th>Neto mensual</th><th>Acciones</th></tr></thead><tbody id="employee-rows"></tbody></table></div>
+            <div id="empty" class="empty" hidden><h3>No hay empleados</h3><p id="empty-text">Registre un empleado o cargue datos ficticios para comenzar.</p></div>
+          </section>
+        </section>
+        <section id="payroll-view" class="view" hidden>
+          <div class="heading"><div><h1>Nómina</h1><p>Resumen salarial de todos los empleados registrados.</p></div></div>
+          <div class="academic-note">Simulación académica basada en las reglas históricas del proyecto original. No corresponde a una planilla legal o a tasas tributarias vigentes.</div>
+          <div class="metric-grid payroll-metrics">
+            <article class="metric"><span>Salario bruto mensual</span><strong id="pay-gross">₡0</strong></article>
+            <article class="metric"><span>Deducciones simuladas</span><strong id="pay-deductions">₡0</strong></article>
+            <article class="metric"><span>Salario neto mensual</span><strong id="pay-net">₡0</strong></article>
+          </div>
+          <div class="pay-grid">
+            <section class="panel breakdown"><h2>Desglose mensual</h2><div class="bar-track" aria-hidden="true"><div id="bar-net"></div><div id="bar-social"></div><div id="bar-income"></div></div><dl><div><dt><span class="swatch net"></span> Neto</dt><dd id="break-net">₡0</dd></div><div><dt><span class="swatch social"></span> Deducción social simulada</dt><dd id="break-social">₡0</dd></div><div><dt><span class="swatch income"></span> Renta simulada</dt><dd id="break-income">₡0</dd></div></dl></section>
+            <section class="panel breakdown"><h2>Proyección neta</h2><dl><div><dt>Trimestral</dt><dd id="pay-quarter">₡0</dd></div><div><dt>Semestral</dt><dd id="pay-semester">₡0</dd></div><div><dt>Anual</dt><dd id="pay-year">₡0</dd></div></dl></section>
+          </div>
+          <section class="panel"><div class="panel-heading"><h2>Detalle por empleado</h2></div><div class="table-scroll"><table><thead><tr><th>Empleado</th><th>Jornada</th><th>Bruto mensual</th><th>Social simulada</th><th>Renta simulada</th><th>Neto mensual</th></tr></thead><tbody id="payroll-rows"></tbody></table></div><div id="payroll-empty" class="empty" hidden><p>Registre empleados para visualizar el desglose.</p></div></section>
+        </section>
+        <section id="help-view" class="view" hidden>
+          <div class="heading"><div><h1>Ayuda</h1><p>Guía de uso de la demostración local.</p></div></div>
+          <div class="help-grid"><article class="panel"><h2>Registrar empleados</h2><p>Seleccione Nuevo empleado, complete los campos y guarde. El ID se asigna automáticamente; la identificación no puede repetirse.</p></article><article class="panel"><h2>Buscar y consultar</h2><p>Utilice el buscador y filtros por jornada o salario. Ver detalle muestra los cálculos individuales. Eliminar requiere confirmación.</p></article><article class="panel"><h2>Calcular nómina</h2><p>La sección Nómina suma los importes simulados y proyecta el salario neto a 3, 6 y 12 meses.</p></article><article class="panel"><h2>Datos de prueba</h2><p>La versión local guarda registros en un archivo de texto JSON. No utilice nombres, identificaciones ni salarios reales. Los ejemplos son ficticios.</p></article></div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <dialog id="editor"><form id="employee-form"><div class="dialog-header"><div><h2>Nuevo empleado</h2><p>Complete la información del registro.</p></div><button type="button" class="close" id="close-editor" aria-label="Cerrar">×</button></div><div class="dialog-content"><div class="form-grid">
+    <label>Nombre <input id="first-name" maxlength="80" autocomplete="off" required></label>
+    <label>Primer apellido <input id="last-name" maxlength="80" autocomplete="off" required></label>
+    <label>Segundo apellido (opcional) <input id="second-last-name" maxlength="80" autocomplete="off"></label>
+    <label>Identificación <input id="document" maxlength="25" placeholder="Ej. DEMO-006" autocomplete="off" required></label>
+    <label>Edad <input id="age" type="number" min="18" max="100" step="1" required></label>
+    <label>Tipo de jornada <select id="employment" required><option value="">Seleccione</option><option value="full-time">Tiempo completo</option><option value="part-time">Tiempo parcial</option></select></label>
+    <label class="wide">Salario bruto mensual (CRC)<input id="gross" type="number" min="0.01" max="100000000" step="0.01" required placeholder="Ej. 950000"></label>
+    </div><p id="form-error" class="form-error" role="alert" hidden></p><p class="muted">Utilice únicamente datos ficticios para este proyecto académico.</p></div><div class="dialog-footer"><button id="cancel-editor" type="button" class="button secondary">Cancelar</button><button id="save-employee" type="submit" class="button primary">Guardar empleado</button></div></form></dialog>
+  <dialog id="detail"><div class="dialog-header"><div><h2 id="detail-title">Detalle del empleado</h2><p id="detail-subtitle"></p></div><button class="close" id="close-detail" type="button" aria-label="Cerrar">×</button></div><div class="dialog-content"><dl id="detail-fields" class="detail-fields"></dl><p class="muted">Cálculo de nómina simulado según la regla académica original.</p></div><div class="dialog-footer"><button class="button primary" type="button" id="done-detail">Cerrar detalle</button></div></dialog>
+</body>
+</html>

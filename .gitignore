@@ -1,0 +1,17 @@
+node_modules/
+data/
+.env
+.env.*
+!.env.example
+*.tmp
+coverage/
+test-results/
+playwright-report/
+**/bin/
+**/obj/
+**/.vs/
+*.user
+*.suo
+*.pdb
+.DS_Store
+Thumbs.db
